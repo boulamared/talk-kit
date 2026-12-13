@@ -45,7 +45,7 @@ class ShopTest {
         shop.set(me, "lion-tee", 1);
         Pending.Order order = shop.propose(me);
         assertThat(order.total()).isEqualTo(35);
-        assertThat(order.summary()).isEqualTo("1 × Lion T-shirt, 1 × Sticker pack");
+        assertThat(order.summary()).isEqualTo("1 × Mascot T-shirt, 1 × Sticker pack");
         assertThat(shop.balance(me)).isEqualTo(Shop.CREDITS);
         assertThatThrownBy(() -> shop.add(me, "<script>", 1)).isInstanceOf(RuleException.class);
     }

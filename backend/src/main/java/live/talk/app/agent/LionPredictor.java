@@ -16,15 +16,15 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * The lion bets on each vote. When the speaker opens voting, a model reads only the question and its options, never
+ * The companion bets on each vote. When the speaker opens voting, a model reads only the question and its options, never
  * a vote, and picks the answer it thinks the room will choose, with a short reason. The bet stays sealed while the
  * room votes: the snapshot every phone receives does not carry it. It is revealed with the results, right or wrong.
- * A bet still being made when voting closes is dropped, so the lion never bets after the votes are in.
+ * A bet still being made when voting closes is dropped, so the companion never bets after the votes are in.
  */
 @Component
 public class LionPredictor {
     /**
-     * status: thinking, sealed (made, not shown yet) or revealed. pick: the option's index, reason: the lion's words,
+     * status: thinking, sealed (made, not shown yet) or revealed. pick: the option's index, reason: the companion's words,
      * both only once revealed. right: whether its pick was among the most voted, once revealed with votes.
      */
     public record Bet(String pollId, int round, String status, Integer pick, String option, String reason, Boolean right,
@@ -55,7 +55,7 @@ public class LionPredictor {
     }
 
     /**
-     * The lion's bet as everyone may see it for this state: starts it when voting has just opened, keeps it sealed
+     * The companion's bet as everyone may see it for this state: starts it when voting has just opened, keeps it sealed
      * while voting is open, and reveals it with the results.
      */
     public Bet bet(PollService.State state, ResultsService.Results results) {
@@ -66,7 +66,7 @@ public class LionPredictor {
             if (m == null && thinking.add(key)) start(state, key);
             return new Bet(state.pollId(), state.round(), m == null ? "thinking" : "sealed", null, null, null, null, null);
         }
-        if (m == null) return null; // voting closed before the lion had decided: no bet this round
+        if (m == null) return null; // voting closed before the companion had decided: no bet this round
         PollService.Poll poll = polls.find(state.pollId()).orElse(null);
         if (poll == null) return null;
         Boolean right = null;
@@ -92,7 +92,7 @@ public class LionPredictor {
             try {
                 if (ai && agent.model() != null) bet = ask(poll);
             } catch (RuntimeException e) {
-                log.warn("The lion's bet failed: {}", ModelFailure.describe(e));
+                log.warn("The companion's bet failed: {}", ModelFailure.describe(e));
             }
             if (bet == null) bet = hunch(poll, state.round());
             // only a bet made while voting is still open counts
@@ -107,7 +107,7 @@ public class LionPredictor {
 
     private Made ask(PollService.Poll poll) {
         StringBuilder brief = new StringBuilder("""
-                You are the lion, the playful AI companion of a live talk about AI agents. The room is voting right now on \
+                You are the companion, the playful AI companion of a live talk about AI agents. The room is voting right now on \
                 its phones. Before the result is shown, bet on the answer you think most people will choose. You do not \
                 see any vote.
                 Question: """).append(poll.q()).append("\nAnswers:\n");
@@ -119,7 +119,7 @@ public class LionPredictor {
                 .append("\nWrite the reason in ").append(director.language()).append('.');
         JsonObjectSchema schema = JsonObjectSchema.builder().addIntegerProperty("option").addStringProperty("reason")
                 .required("option", "reason").build();
-        JsonNode written = director.ask("You are the lion, a conference talk's companion, betting on a live vote.", "bet",
+        JsonNode written = director.ask("You are the companion, a conference talk's companion, betting on a live vote.", "bet",
                 schema, brief.toString(), w -> problem(w, poll.o().size()));
         if (written == null) return null;
         return new Made(written.path("option").asInt() - 1, written.path("reason").asText().replaceAll("\\p{Cntrl}", " ").strip(), "ai");
@@ -137,7 +137,7 @@ public class LionPredictor {
         return null;
     }
 
-    /** Without a model the lion still bets, on a hunch: the same pick for the same round. */
+    /** Without a model the companion still bets, on a hunch: the same pick for the same round. */
     static Made hunch(PollService.Poll poll, int round) {
         int pick = Math.floorMod((poll.id() + ":" + round).hashCode(), poll.o().size());
         return new Made(pick, "A hunch. Lions trust their gut.", "standard");

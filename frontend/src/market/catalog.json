@@ -469,8 +469,8 @@
     "fr": "Planning poker"
    },
    "description": {
-    "en": "Pick a card: the lion says what it means.",
-    "fr": "Choisissez une carte : le lion dit ce qu’elle veut dire."
+    "en": "Pick a card: the companion says what it means.",
+    "fr": "Choisissez une carte : le compagnon dit ce qu’elle veut dire."
    },
    "reach": {
     "en": "Computed here, nothing leaves.",

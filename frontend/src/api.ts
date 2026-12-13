@@ -31,7 +31,7 @@ export type Snapshot = {
   deck?: { slide: number; step: number; view: 'slide' | 'vote' | 'recap'; by: string; rev: number }
   /** Several phones asked the companion about the same thing during this slide: counts only, never what they typed. */
   hint?: { slide: number; topic: string; people: number; line: string } | null
-  /** The lion's bet on the open vote: sealed while the room votes, revealed with the results. */
+  /** The companion's bet on the open vote: sealed while the room votes, revealed with the results. */
   lion?: { pollId: string; round: number; status: 'thinking' | 'sealed' | 'revealed'; pick?: number | null; option?: string | null
     reason?: string | null; right?: boolean | null; source?: string | null } | null
   /** The guardrail slide's live counter: stopped by the guard, and rule-breaking messages it let through. */

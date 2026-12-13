@@ -120,7 +120,7 @@ public class StreamHub {
                     opinionDesk.draft() != null && "generating".equals(opinionDesk.draft().status()),
                     // and while it reads how the room used it
                     usageDesk.reading(),
-                    // live on the big screen: what several phones ask about this slide, the lion's bet, the guard's count
+                    // live on the big screen: what several phones ask about this slide, the companion's bet, the guard's count
                     hints.hint(), lion.bet(state, current), usage.guard(), center.view());
         }
         return cached;

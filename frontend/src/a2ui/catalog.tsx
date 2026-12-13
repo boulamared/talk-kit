@@ -84,7 +84,7 @@ const components = [
   words('Heading', t => <h2 dir="auto"><Marked text={t} size={20} /></h2>),
   words('Headline', t => <h2 className="headline" dir="auto">{t}</h2>),
   words('Text', t => <p dir="auto"><Marked text={t} /></p>),
-  // a note starting with ✦ is the companion's signature on what it designed: the lion shows beside it
+  // a note starting with ✦ is the companion's signature on what it designed: the companion shows beside it
   words('Note', t => t.startsWith('✦ ')
     ? <p className="note signed"><CompanionNote text={t.slice(2)} /></p>
     : <p className="note" dir="auto"><Marked text={t} size={14} /></p>),

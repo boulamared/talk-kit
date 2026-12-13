@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** What the big screen shows live: hints on a slide, the lion's bet on a vote, and the guardrail counter. */
+/** What the big screen shows live: hints on a slide, the companion's bet on a vote, and the guardrail counter. */
 @SpringBootTest(properties = {"spring.datasource.url=jdbc:sqlite:target/test-live-slide.db", "app.agent.enabled=false",
         "app.screens.ai=false"})
 class LiveSlideTest {
@@ -100,7 +100,7 @@ class LiveSlideTest {
     void aBetNotMadeBeforeVotingClosesIsDropped() {
         PollService.Poll poll = polls.all().get(0);
         polls.show(poll.id(), true);
-        polls.show(poll.id(), false); // closed before anyone asked the lion
+        polls.show(poll.id(), false); // closed before anyone asked the companion
         assertThat(lion.bet(polls.state(), null)).isNull();
     }
 
@@ -111,6 +111,6 @@ class LiveSlideTest {
             if (b != null && status.equals(b.status())) return b;
             Thread.sleep(100);
         }
-        throw new AssertionError("The lion never reached " + status);
+        throw new AssertionError("The companion never reached " + status);
     }
 }

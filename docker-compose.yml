@@ -15,6 +15,10 @@ services:
     mem_limit: ${BACKEND_MEMORY:-768m}
     environment:
       BIND_ADDRESS: 0.0.0.0
+      # talk.sh sets these for one run; otherwise .env decides
+      AGENT_ENABLED: ${AGENT_ENABLED:-true}
+      AI_SCREENS: ${AI_SCREENS:-true}
+      EVENT_LOCK: ${EVENT_LOCK:-false}
       DB_PATH: /data/aem.db
       # Ollama runs on the host machine
       OLLAMA_BASE_URL: ${COMPOSE_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
@@ -34,7 +38,7 @@ services:
     logging: *logging
     mem_limit: 128m
     ports:
-      - "127.0.0.1:${WEB_PORT:-8089}:80"
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8089}:80"
     depends_on:
       - backend
     restart: unless-stopped

@@ -51,7 +51,7 @@ const grow = (box: HTMLTextAreaElement) => {
   box.style.height = Math.min(box.scrollHeight, 140) + 'px'
 }
 
-/** After this long with nothing happening, the lion falls asleep. */
+/** After this long with nothing happening, the companion falls asleep. */
 const SLEEP_AFTER = 60_000
 
 let counter = 0
@@ -65,7 +65,7 @@ export function Chat({ live, agent }: Props) {
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   /**
-   * The mood the agent loop last reported (the server decides it at each step), or null when the lion rests. A
+   * The mood the agent loop last reported (the server decides it at each step), or null when the companion rests. A
    * reaction plays once, whole: a mood that arrives meanwhile waits for it to finish, and only the latest one is kept.
    */
   const [felt, setFelt] = useState<{ mood: Mood; since: number; until: number; beat: number } | null>(null)
@@ -75,7 +75,7 @@ export function Chat({ live, agent }: Props) {
   const start = (mood: Mood, ms?: number) => ({ mood, since: Date.now(), until: Date.now() + (ms ?? REACTION_MS[mood] ?? 0), beat: ++beats.current })
   /**
    * fresh: the reaction to what has just appeared (the answer, the card a button brought). It plays at once, from its
-   * first frame, so the lion reacts when the person sees the result, not seconds before it.
+   * first frame, so the companion reacts when the person sees the result, not seconds before it.
    */
   const feel = useCallback((mood: Mood, fresh = false, ms?: number) => setFelt(now => {
     // "idle" from the server: back to rest
@@ -96,7 +96,7 @@ export function Chat({ live, agent }: Props) {
     const end = setTimeout(() => {
       const next = waiting.current
       waiting.current = null
-      // after a reaction the lion rests, unless the loop has moved on meanwhile
+      // after a reaction the companion rests, unless the loop has moved on meanwhile
       setFelt(next ? start(next) : null)
     }, Math.max(0, felt.until - Date.now()))
     return () => clearTimeout(end)
@@ -301,7 +301,7 @@ export function Chat({ live, agent }: Props) {
       const reply = await api<{ messages: A2uiMessage[]; mood?: string | null }>('/a2ui/action',
         { version: '1.0', action: { name, surfaceId, sourceComponentId, timestamp, context } })
       apply(reply.messages)
-      // the lion reacts to what the tap did, as the card appears (the server decides how)
+      // the companion reacts to what the tap did, as the card appears (the server decides how)
       if (reply.mood) feel(reply.mood as Mood, true)
       void syncCv()
       return true
@@ -608,16 +608,16 @@ export function Chat({ live, agent }: Props) {
   const mood: Mood = felt?.mood
     ?? (busy || items.some(i => i.type === 'loading') ? 'thinking'
       : draft.trim() ? 'listening' : 'idle')
-  // the lion beside the answer being prepared shows the loop too, but never celebrates before the answer is there
+  // the companion beside the answer being prepared shows the loop too, but never celebrates before the answer is there
   const preparing: Mood = felt && ['listening', 'thinking', 'stuck', 'angry'].includes(felt.mood) ? felt.mood : 'thinking'
 
-  // the first visit: the lion says hi in the middle of the screen, then takes its place at the top
+  // the first visit: the companion says hi in the middle of the screen, then takes its place at the top
   const [hello, setHello] = useState(firstVisit)
   const topLion = useRef<HTMLDivElement>(null)
   const lionSpot = useCallback(() => topLion.current?.querySelector<HTMLElement>('.companion') ?? null, [])
   const helloDone = useCallback(() => setHello(false), [])
 
-  // nothing happening for a minute: the lion dozes off; anything at all wakes it
+  // nothing happening for a minute: the companion dozes off; anything at all wakes it
   const [asleep, setAsleep] = useState(false)
   useEffect(() => {
     setAsleep(false)

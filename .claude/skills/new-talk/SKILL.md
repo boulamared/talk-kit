@@ -41,10 +41,11 @@ Keep a slide to one idea; a room cannot read a paragraph.
 Add a row `("English", "French", "Arabic"),` to `scripts/i18n/talk.py` for every new text.
 
 ## 6. Check
-Run `sh scripts/talk.sh check`. Some tests read the sample talk (slide positions in `TalkTest.java`,
-titles in others): when your content changes what they read, update the expected values, never the rules
-they test. Then run `sh scripts/talk.sh dev`, open `http://localhost:5173/#slides`, and look at every slide
-in both languages for overflow and overlap.
+Run `sh scripts/talk.sh check`: it builds and runs every test except `TalkTest.java`, which reads the sample
+talk by slide position and fails with a new one. `sh scripts/talk.sh test` runs it too: update its expected
+positions and titles for the new slides, never the rules it tests. If another test fails because it reads
+sample content, do the same. Then run `sh scripts/talk.sh start`, open the slides address it prints, and look
+at every slide in both languages for overflow and overlap.
 
 ## Rules that must survive any edit
 - The model proposes, the code decides: a change is recorded only after a person confirms it.

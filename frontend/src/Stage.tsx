@@ -173,7 +173,7 @@ function SlideHint({ hint }: { hint: NonNullable<Snapshot['hint']> }) {
 }
 
 /**
- * The lion's bet on the vote, in the slide's empty top margin so it never takes room from the vote or its result:
+ * The companion's bet on the vote, in the slide's empty top margin so it never takes room from the vote or its result:
  * sealed while the room votes, then revealed. The reveal first fills the screen for a few seconds, large, with the
  * lion's reason, then settles back into the margin. A click on it settles it at once.
  */
@@ -190,7 +190,7 @@ function LionBet({ bet }: { bet: NonNullable<Snapshot['lion']> }) {
     return (
       <div className="lionchip" role="status">
         <Companion mood={bet.status === 'thinking' ? 'thinking' : 'idle'} size={44} />
-        <span>{bet.status === 'thinking' ? 'The lion is placing its bet…' : 'The lion has placed its bet. Sealed until the results.'}</span>
+        <span>{bet.status === 'thinking' ? 'The companion is placing its bet…' : 'The companion has placed its bet. Sealed until the results.'}</span>
       </div>
     )
   }
@@ -201,12 +201,12 @@ function LionBet({ bet }: { bet: NonNullable<Snapshot['lion']> }) {
     <>
       <div className={'lionchip revealed' + tone} role="status">
         <Companion mood={mood} size={44} />
-        <span>The lion bet on “{bet.option}”. <b>{verdict}</b></span>
+        <span>The companion bet on “{bet.option}”. <b>{verdict}</b></span>
       </div>
       {big && (
         <div className={'lionreveal' + tone} onClick={e => { e.stopPropagation(); setBig(false) }}>
           <Companion mood={mood} size={220} beat={1} />
-          <p className="k">The lion’s bet</p>
+          <p className="k">The companion’s bet</p>
           <p className="pick">“{bet.option}”</p>
           {verdict && <p className="verdict">{verdict}</p>}
           {bet.reason && <p className="why" dir="auto">“{bet.reason}”</p>}

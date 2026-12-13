@@ -34,7 +34,7 @@ public class Shop {
 
     /** The art is one of the drawings the phone's catalog knows; the agent can never send a picture of its own. */
     public static final List<Product> CATALOGUE = List.of(
-            new Product("lion-tee", "Lion T-shirt", "Soft cotton, with the companion on the front.", 30, "tee"),
+            new Product("lion-tee", "Mascot T-shirt", "Soft cotton, with the companion on the front.", 30, "tee"),
             new Product("standup-mug", "Stand-up mug", "Holds exactly one stand-up's worth of coffee.", 15, "mug"),
             new Product("sprint-cap", "Sprint cap", "Shade for the long sprints.", 20, "cap"),
             new Product("backlog-tote", "Backlog tote", "Carries the whole backlog, already groomed.", 18, "tote"),

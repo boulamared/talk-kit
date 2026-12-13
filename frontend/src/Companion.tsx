@@ -1,4 +1,4 @@
-// The companion: the Acme lion, at the top of the chat and on the slides. Each mood is one of the lion's own
+// The companion: the Acme lion, at the top of the chat and on the slides. Each mood is one of the companion's own
 // animations (thinking, talking, celebrating) or a still frame of it, moved a little by CSS (floating, leaning in,
 // a jolt when shocked, a shake of the head when stuck). The pictures are loaded when the app opens, so changing
 // mood never waits for a download.
@@ -26,7 +26,7 @@ const PICTURE: Record<Mood, string> = {
   sleepy: '/lion/sleepy.webp',
 }
 /**
- * How long each reaction plays, once, before the lion rests again (the animation's own length). The moods that are
+ * How long each reaction plays, once, before the companion rests again (the animation's own length). The moods that are
  * not listed (thinking, talking, listening, idle, sleepy) last as long as what they show.
  */
 export const REACTION_MS: Partial<Record<Mood, number>> = { happy: 1950, hello: 1950, angry: 1950, hungry: 2250, stuck: 1800, shocked: 1800 }
@@ -102,11 +102,11 @@ export function CompanionNote({ text, size = 36 }: { text: string; size?: number
 }
 
 const HELLO_KEY = 'aem-lion-hello'
-/** Whether this phone has not met the lion yet. */
+/** Whether this phone has not met the companion yet. */
 export const firstVisit = () => { try { return !localStorage.getItem(HELLO_KEY) } catch { return false } }
 
 /**
- * The first time someone opens the app: the lion appears big in the middle, says hi, then flies up to its place at
+ * The first time someone opens the app: the companion appears big in the middle, says hi, then flies up to its place at
  * the top of the chat (target). A tap skips ahead. Played once per phone.
  */
 export function LionHello({ target, onDone }: { target: () => HTMLElement | null; onDone: () => void }) {

@@ -65,7 +65,7 @@ app:
     provider: ${AGENT_PROVIDER:ollama}
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
-      model: ${OLLAMA_MODEL:qwen2.5:32b}
+      model: ${OLLAMA_MODEL:qwen2.5:7b}
     litellm:
       # OpenAI-compatible endpoint of the gateway, ending in /v1
       base-url: ${LITELLM_BASE_URL:}
