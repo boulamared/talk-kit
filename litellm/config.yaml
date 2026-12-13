@@ -1,0 +1,40 @@
+# This app's own LiteLLM: only reachable from the app's containers, never published on a port.
+# It holds your Gemini key, so the credits are used by this app alone. Remove it with the app.
+#
+#   agent  - the front agent: GEMINI_MODEL in .env, then GEMINI_BACKUP_MODEL when Google is busy
+#   guard  - the front guard on /v1/systemone: a small decision model on the app's own Ollama
+model_list:
+  - model_name: agent
+    litellm_params:
+      model: os.environ/GEMINI_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+      reasoning_effort: low
+      # a busy Gemini gives up quickly and the backup answers instead
+      timeout: 12
+      stream_timeout: 12
+  - model_name: agent-backup
+    litellm_params:
+      model: os.environ/GEMINI_BACKUP_MODEL
+      api_key: os.environ/GEMINI_API_KEY
+      reasoning_effort: low
+      timeout: 30
+      stream_timeout: 20
+  - model_name: guard
+    litellm_params:
+      model: ollama/tev1:0.8b
+      api_base: http://guard:11434
+
+router_settings:
+  # Google's "high demand" (503) and rate limits: try again, then the backup model
+  num_retries: 1
+  retry_after: 0
+  fallbacks:
+    - agent: [agent-backup]
+
+litellm_settings:
+  # no prompts or answers in the logs
+  turn_off_message_logging: true
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

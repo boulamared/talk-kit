@@ -1,0 +1,661 @@
+{
+ "$comment": "The market of capabilities. Add an entry and it shows in the market; nothing else to wire. Names, descriptions and labels are given in English and French (Arabic shows English). 'tool' names a function of tools.ts. Visitors add a capability for their own visit only.",
+ "items": [
+  {
+   "id": "currency",
+   "icon": "coins",
+   "tool": "currency",
+   "name": {
+    "en": "Currency converter",
+    "fr": "Convertisseur de devises"
+   },
+   "description": {
+    "en": "Converts an amount between two currencies at today's rate.",
+    "fr": "Convertit un montant entre deux devises, au taux du jour."
+   },
+   "reach": {
+    "en": "Only the amount and the two currencies are sent, to open.er-api.com.",
+    "fr": "Seuls le montant et les deux devises sont envoyés, à open.er-api.com."
+   },
+   "keywords": "currenc|exchange rate|dirham|euro|dollar|devise|monnaie|taux de change",
+   "inputs": [
+    {
+     "key": "amount",
+     "type": "number",
+     "label": {
+      "en": "Amount",
+      "fr": "Montant"
+     },
+     "min": 0,
+     "max": 1000000000,
+     "default": 1000
+    },
+    {
+     "key": "from",
+     "type": "enum",
+     "label": {
+      "en": "From",
+      "fr": "De"
+     },
+     "options": [
+      {
+       "id": "MAD",
+       "en": "MAD",
+       "fr": "MAD"
+      },
+      {
+       "id": "EUR",
+       "en": "EUR",
+       "fr": "EUR"
+      },
+      {
+       "id": "USD",
+       "en": "USD",
+       "fr": "USD"
+      },
+      {
+       "id": "GBP",
+       "en": "GBP",
+       "fr": "GBP"
+      },
+      {
+       "id": "CAD",
+       "en": "CAD",
+       "fr": "CAD"
+      },
+      {
+       "id": "AED",
+       "en": "AED",
+       "fr": "AED"
+      },
+      {
+       "id": "CHF",
+       "en": "CHF",
+       "fr": "CHF"
+      },
+      {
+       "id": "SAR",
+       "en": "SAR",
+       "fr": "SAR"
+      },
+      {
+       "id": "XOF",
+       "en": "XOF",
+       "fr": "XOF"
+      },
+      {
+       "id": "TND",
+       "en": "TND",
+       "fr": "TND"
+      },
+      {
+       "id": "JPY",
+       "en": "JPY",
+       "fr": "JPY"
+      }
+     ],
+     "default": "MAD"
+    },
+    {
+     "key": "to",
+     "type": "enum",
+     "label": {
+      "en": "To",
+      "fr": "Vers"
+     },
+     "options": [
+      {
+       "id": "MAD",
+       "en": "MAD",
+       "fr": "MAD"
+      },
+      {
+       "id": "EUR",
+       "en": "EUR",
+       "fr": "EUR"
+      },
+      {
+       "id": "USD",
+       "en": "USD",
+       "fr": "USD"
+      },
+      {
+       "id": "GBP",
+       "en": "GBP",
+       "fr": "GBP"
+      },
+      {
+       "id": "CAD",
+       "en": "CAD",
+       "fr": "CAD"
+      },
+      {
+       "id": "AED",
+       "en": "AED",
+       "fr": "AED"
+      },
+      {
+       "id": "CHF",
+       "en": "CHF",
+       "fr": "CHF"
+      },
+      {
+       "id": "SAR",
+       "en": "SAR",
+       "fr": "SAR"
+      },
+      {
+       "id": "XOF",
+       "en": "XOF",
+       "fr": "XOF"
+      },
+      {
+       "id": "TND",
+       "en": "TND",
+       "fr": "TND"
+      },
+      {
+       "id": "JPY",
+       "en": "JPY",
+       "fr": "JPY"
+      }
+     ],
+     "default": "EUR"
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "icon": "ruler",
+   "tool": "units",
+   "name": {
+    "en": "Unit converter",
+    "fr": "Convertisseur d’unités"
+   },
+   "description": {
+    "en": "Kilometres and miles, kilos and pounds, Celsius and Fahrenheit…",
+    "fr": "Kilomètres et miles, kilos et livres, Celsius et Fahrenheit…"
+   },
+   "reach": {
+    "en": "Computed here, nothing leaves.",
+    "fr": "Calculé ici, rien ne sort."
+   },
+   "keywords": "unit conver|miles?\\b|kilomet|fahrenheit|celsius|pounds?\\b|unit[ée]s?\\b|livres?\\b|pieds",
+   "inputs": [
+    {
+     "key": "value",
+     "type": "number",
+     "label": {
+      "en": "Value",
+      "fr": "Valeur"
+     },
+     "min": -1000000,
+     "max": 1000000,
+     "default": 10
+    },
+    {
+     "key": "kind",
+     "type": "enum",
+     "ui": "chips",
+     "label": {
+      "en": "Conversion",
+      "fr": "Conversion"
+     },
+     "default": "km-mi",
+     "options": [
+      {
+       "id": "km-mi",
+       "en": "km → miles",
+       "fr": "km → miles"
+      },
+      {
+       "id": "mi-km",
+       "en": "miles → km",
+       "fr": "miles → km"
+      },
+      {
+       "id": "m-ft",
+       "en": "m → feet",
+       "fr": "m → pieds"
+      },
+      {
+       "id": "ft-m",
+       "en": "feet → m",
+       "fr": "pieds → m"
+      },
+      {
+       "id": "cm-in",
+       "en": "cm → inches",
+       "fr": "cm → pouces"
+      },
+      {
+       "id": "in-cm",
+       "en": "inches → cm",
+       "fr": "pouces → cm"
+      },
+      {
+       "id": "kg-lb",
+       "en": "kg → pounds",
+       "fr": "kg → livres"
+      },
+      {
+       "id": "lb-kg",
+       "en": "pounds → kg",
+       "fr": "livres → kg"
+      },
+      {
+       "id": "c-f",
+       "en": "°C → °F",
+       "fr": "°C → °F"
+      },
+      {
+       "id": "f-c",
+       "en": "°F → °C",
+       "fr": "°F → °C"
+      },
+      {
+       "id": "l-gal",
+       "en": "L → gallons",
+       "fr": "L → gallons"
+      },
+      {
+       "id": "gal-l",
+       "en": "gallons → L",
+       "fr": "gallons → L"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split",
+   "icon": "split",
+   "tool": "split",
+   "name": {
+    "en": "Bill and tip",
+    "fr": "Addition et pourboire"
+   },
+   "description": {
+    "en": "Splits a bill between people, tip included.",
+    "fr": "Partage une addition entre plusieurs personnes, pourboire compris."
+   },
+   "reach": {
+    "en": "Computed here, nothing leaves.",
+    "fr": "Calculé ici, rien ne sort."
+   },
+   "keywords": "split.*bill|\\btip\\b|addition|pourboire",
+   "inputs": [
+    {
+     "key": "bill",
+     "type": "number",
+     "label": {
+      "en": "Bill",
+      "fr": "Addition"
+     },
+     "min": 0,
+     "max": 1000000,
+     "default": 480
+    },
+    {
+     "key": "tip",
+     "type": "slider",
+     "label": {
+      "en": "Tip (%)",
+      "fr": "Pourboire (%)"
+     },
+     "min": 0,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "key": "people",
+     "type": "slider",
+     "label": {
+      "en": "People",
+      "fr": "Personnes"
+     },
+     "min": 1,
+     "max": 20,
+     "default": 4
+    }
+   ]
+  },
+  {
+   "id": "timer",
+   "icon": "timer",
+   "tool": "timer",
+   "name": {
+    "en": "Team timer",
+    "fr": "Minuteur d’équipe"
+   },
+   "description": {
+    "en": "Pomodoro, break, daily or pitch: a countdown you start with a tap.",
+    "fr": "Pomodoro, pause, daily ou pitch : un compte à rebours d’un toucher."
+   },
+   "reach": {
+    "en": "Runs on this phone only.",
+    "fr": "Tourne sur ce téléphone seulement."
+   },
+   "keywords": "timer|pomodoro|countdown|minuteur|chrono",
+   "inputs": [
+    {
+     "key": "preset",
+     "type": "enum",
+     "ui": "chips",
+     "label": {
+      "en": "Length",
+      "fr": "Durée"
+     },
+     "default": "25",
+     "options": [
+      {
+       "id": "25",
+       "en": "Pomodoro · 25 min",
+       "fr": "Pomodoro · 25 min"
+      },
+      {
+       "id": "5",
+       "en": "Break · 5 min",
+       "fr": "Pause · 5 min"
+      },
+      {
+       "id": "15",
+       "en": "Daily · 15 min",
+       "fr": "Daily · 15 min"
+      },
+      {
+       "id": "3",
+       "en": "Pitch · 3 min",
+       "fr": "Pitch · 3 min"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dice",
+   "icon": "dice",
+   "tool": "dice",
+   "name": {
+    "en": "Dice and coin",
+    "fr": "Dés et pile ou face"
+   },
+   "description": {
+    "en": "Rolls dice, or flips a coin.",
+    "fr": "Lance des dés, ou tire à pile ou face."
+   },
+   "reach": {
+    "en": "Random draw on this phone.",
+    "fr": "Tirage au hasard sur ce téléphone."
+   },
+   "keywords": "roll (a |the )?dice|flip a coin|coin flip|pile ou face|lancer (un |des )?d[ée]",
+   "inputs": [
+    {
+     "key": "what",
+     "type": "enum",
+     "ui": "chips",
+     "label": {
+      "en": "What",
+      "fr": "Quoi"
+     },
+     "default": "d6",
+     "options": [
+      {
+       "id": "d6",
+       "en": "6-sided die",
+       "fr": "Dé à 6 faces"
+      },
+      {
+       "id": "d20",
+       "en": "20-sided die",
+       "fr": "Dé à 20 faces"
+      },
+      {
+       "id": "coin",
+       "en": "Coin flip",
+       "fr": "Pile ou face"
+      }
+     ]
+    },
+    {
+     "key": "count",
+     "type": "slider",
+     "label": {
+      "en": "How many",
+      "fr": "Combien"
+     },
+     "min": 1,
+     "max": 6,
+     "default": 1
+    }
+   ]
+  },
+  {
+   "id": "wheel",
+   "icon": "shuffle",
+   "tool": "wheel",
+   "name": {
+    "en": "Who does it?",
+    "fr": "Qui s’y colle ?"
+   },
+   "description": {
+    "en": "Draws a name from a list: who gives the demo?",
+    "fr": "Tire un nom au sort : qui présente la démo ?"
+   },
+   "reach": {
+    "en": "Names stay on this phone.",
+    "fr": "Les noms restent sur ce téléphone."
+   },
+   "keywords": "pick a name|draw a name|who goes first|tirer au sort|qui s.y colle",
+   "inputs": [
+    {
+     "key": "names",
+     "type": "text",
+     "label": {
+      "en": "Names, separated by commas",
+      "fr": "Les noms, séparés par des virgules"
+     },
+     "max": 200,
+     "default": "Amina, Youssef, Salma, Karim"
+    }
+   ]
+  },
+  {
+   "id": "poker",
+   "icon": "cards",
+   "tool": "poker",
+   "name": {
+    "en": "Planning poker",
+    "fr": "Planning poker"
+   },
+   "description": {
+    "en": "Pick a card: the lion says what it means.",
+    "fr": "Choisissez une carte : le lion dit ce qu’elle veut dire."
+   },
+   "reach": {
+    "en": "Computed here, nothing leaves.",
+    "fr": "Calculé ici, rien ne sort."
+   },
+   "keywords": "planning poker|story points?|estimat",
+   "inputs": [
+    {
+     "key": "card",
+     "type": "enum",
+     "ui": "chips",
+     "label": {
+      "en": "Your card",
+      "fr": "Votre carte"
+     },
+     "default": "5",
+     "options": [
+      {
+       "id": "0",
+       "en": "0",
+       "fr": "0"
+      },
+      {
+       "id": "1",
+       "en": "1",
+       "fr": "1"
+      },
+      {
+       "id": "2",
+       "en": "2",
+       "fr": "2"
+      },
+      {
+       "id": "3",
+       "en": "3",
+       "fr": "3"
+      },
+      {
+       "id": "5",
+       "en": "5",
+       "fr": "5"
+      },
+      {
+       "id": "8",
+       "en": "8",
+       "fr": "8"
+      },
+      {
+       "id": "13",
+       "en": "13",
+       "fr": "13"
+      },
+      {
+       "id": "21",
+       "en": "21",
+       "fr": "21"
+      },
+      {
+       "id": "?",
+       "en": "?",
+       "fr": "?"
+      },
+      {
+       "id": "☕",
+       "en": "☕",
+       "fr": "☕"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buzz",
+   "icon": "quote",
+   "tool": "buzz",
+   "name": {
+    "en": "Jargon generator",
+    "fr": "Générateur de jargon"
+   },
+   "description": {
+    "en": "A perfectly hollow meeting sentence.",
+    "fr": "Une phrase de réunion parfaitement creuse."
+   },
+   "reach": {
+    "en": "Built from a hand-written list.",
+    "fr": "Écrite à partir d’une liste faite à la main."
+   },
+   "keywords": "jargon|buzzword|corporate speak",
+   "inputs": [
+    {
+     "key": "theme",
+     "type": "enum",
+     "ui": "chips",
+     "label": {
+      "en": "Theme",
+      "fr": "Thème"
+     },
+     "default": "agile",
+     "options": [
+      {
+       "id": "agile",
+       "en": "Agile",
+       "fr": "Agile"
+      },
+      {
+       "id": "ai",
+       "en": "AI",
+       "fr": "IA"
+      },
+      {
+       "id": "cloud",
+       "en": "Cloud",
+       "fr": "Cloud"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zones",
+   "icon": "globe",
+   "tool": "zones",
+   "name": {
+    "en": "Time zones",
+    "fr": "Fuseaux horaires"
+   },
+   "description": {
+    "en": "What time is it elsewhere when it is a given time in Casablanca?",
+    "fr": "Quelle heure est-il ailleurs à une heure donnée à Casablanca ?"
+   },
+   "reach": {
+    "en": "Computed here, nothing leaves.",
+    "fr": "Calculé ici, rien ne sort."
+   },
+   "keywords": "time zone|timezone|fuseau|what time is it in",
+   "inputs": [
+    {
+     "key": "time",
+     "type": "text",
+     "label": {
+      "en": "Time in Casablanca (HH:MM)",
+      "fr": "Heure à Casablanca (HH:MM)"
+     },
+     "max": 5,
+     "default": "10:30"
+    }
+   ]
+  },
+  {
+   "id": "contrast",
+   "icon": "contrast",
+   "tool": "contrast",
+   "name": {
+    "en": "Colour contrast",
+    "fr": "Contraste des couleurs"
+   },
+   "description": {
+    "en": "Two colours, one accessibility verdict (WCAG).",
+    "fr": "Deux couleurs, un verdict d’accessibilité (WCAG)."
+   },
+   "reach": {
+    "en": "Computed here, nothing leaves.",
+    "fr": "Calculé ici, rien ne sort."
+   },
+   "keywords": "contrast|wcag|accessib|contraste",
+   "inputs": [
+    {
+     "key": "fg",
+     "type": "color",
+     "label": {
+      "en": "Text",
+      "fr": "Texte"
+     },
+     "default": "#30383f"
+    },
+    {
+     "key": "bg",
+     "type": "color",
+     "label": {
+      "en": "Background",
+      "fr": "Fond"
+     },
+     "default": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

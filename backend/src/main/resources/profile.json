@@ -1,0 +1,26 @@
+{
+  "$comment": "Shown by the About card. Put your own talk and speakers here. null shows as 'coming soon'. Photos go in frontend/public and are written as '/file.png'. Links must be https.",
+  "talk": {
+    "title": "Talking to interfaces",
+    "date": "Your date",
+    "tagline": "How our interfaces are changing",
+    "agenda": [
+      "20 min · How interfaces change",
+      "10 min · How this app is built",
+      "10 min · Your questions"
+    ]
+  },
+  "speakers": [
+    {
+      "name": "Your name",
+      "role": "Your role",
+      "bio": null,
+      "photo": null,
+      "links": []
+    }
+  ],
+  "company": {
+    "text": null,
+    "links": []
+  }
+}

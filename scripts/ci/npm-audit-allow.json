@@ -1,0 +1,8 @@
+[
+  {
+    "advisory": "GHSA-mrhx-c7xc-m3w5",
+    "package": "zod",
+    "reason": "Memory exhaustion on oversized collections. zod runs only in the visitor's browser, on cards our own server built and checked against its schema; the worst case is one tab using memory. Fixed only in zod 4.6.6; npm's only fix downgrades @a2ui/react to 0.8.0, a breaking change.",
+    "expires": "2027-03-01"
+  }
+]

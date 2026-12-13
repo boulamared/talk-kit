@@ -1,0 +1,78 @@
+# a fixed project name, so containers and the data volume cannot mix with other projects on the server
+name: talk-live
+# keeps the logs from filling a shared disk
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+services:
+  backend:
+    build: ./backend
+    env_file: ${ENV_FILE:-.env}
+    logging: *logging
+    # a ceiling, so this app cannot take memory from the server's other projects
+    mem_limit: ${BACKEND_MEMORY:-768m}
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      DB_PATH: /data/aem.db
+      # Ollama runs on the host machine
+      OLLAMA_BASE_URL: ${COMPOSE_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=60
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      default:
+        # a name no other project uses, in case the web container also joins a shared proxy network
+        aliases: [talk-live-backend]
+    volumes:
+      - data:/data
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    logging: *logging
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8089}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+  # The app's own model gateway (profile "ai": set COMPOSE_PROFILES=ai in .env). No published port: only the
+  # backend reaches it, as http://litellm:4000/v1. It holds the Gemini key, so nobody else can spend it.
+  litellm:
+    # pinned: the build (1.112.1) tested with the guard on Ollama. An older main-stable on a server
+    # rejects Ollama on /v1/systemone
+    image: ${LITELLM_IMAGE:-ghcr.io/berriai/litellm@sha256:2a7674629d3fe9307c7906a2d72488de6a875e27228fbe0332756753ec4d24b2}
+    profiles: [ai]
+    logging: *logging
+    # it uses about 1 GB once started; under a 1 GB cap it is killed during startup
+    mem_limit: ${LITELLM_MEMORY:-2g}
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-${GOOGLE_API_KEY:-}}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}
+      # change in .env and run docker compose up -d: the cheapest models by default
+      GEMINI_MODEL: gemini/${GEMINI_MODEL:-gemini-flash-lite-latest}
+      GEMINI_BACKUP_MODEL: gemini/${GEMINI_BACKUP_MODEL:-gemini-3-flash-preview}
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    depends_on:
+      - guard
+    restart: unless-stopped
+  # The guard's small decision model, pulled on first start into the guard-models volume
+  guard:
+    image: ${OLLAMA_IMAGE:-ollama/ollama}
+    profiles: [ai]
+    logging: *logging
+    mem_limit: 2g
+    environment:
+      # keep the model in memory: loading it again takes several seconds on a CPU-only server
+      OLLAMA_KEEP_ALIVE: "-1"
+    entrypoint: ["/bin/sh", "-c", "ollama serve & pid=$$!; sleep 3; ollama pull tev1:0.8b; wait $$pid"]
+    volumes:
+      - guard-models:/root/.ollama
+    restart: unless-stopped
+volumes:
+  data:
+  guard-models:

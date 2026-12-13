@@ -1,0 +1,14 @@
+# On a server whose reverse proxy runs in Docker (such as Caddy on a shared "proxy" network): puts the web
+# container on that network as talk-live-web, so the proxy can reach it. Turn it on in .env with
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.proxy.yml
+services:
+  web:
+    networks:
+      default: {}
+      proxy:
+        # a name no other project uses
+        aliases: [talk-live-web]
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}

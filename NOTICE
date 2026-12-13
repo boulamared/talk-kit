@@ -1,0 +1,7 @@
+talk-kit
+Copyright 2026 the talk-kit authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Includes the A2UI v1.0 schemas from https://github.com/a2ui-project/a2ui (Apache License 2.0),
+see backend/src/main/resources/a2ui/NOTICE.txt.

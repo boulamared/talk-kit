@@ -1,0 +1,11 @@
+.env
+*.db
+*.db-*
+target/
+node_modules/
+dist/
+.DS_Store
+.claude/*
+!.claude/skills/
+.env.*
+!.env.example

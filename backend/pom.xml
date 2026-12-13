@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.5.16</version>
+  </parent>
+  <groupId>live.talk</groupId>
+  <artifactId>talk-live</artifactId>
+  <version>0.1.0</version>
+  <properties>
+    <java.version>21</java.version>
+    <mcp.version>2.2.0</mcp.version>
+    <a2a.version>1.5.1.Final</a2a.version>
+    <langchain4j.version>1.24.1</langchain4j.version>
+    <!-- newer patches than Spring Boot 3.5.16 brings, for the CVEs the pipeline's dependency scan reports -->
+    <tomcat.version>10.1.62</tomcat.version>
+    <jackson-bom.version>2.21.9</jackson-bom.version>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.apache.pdfbox</groupId><artifactId>pdfbox</artifactId><version>3.0.8</version></dependency>
+    <dependency><groupId>org.a2aproject.sdk</groupId><artifactId>a2a-java-sdk-server-common</artifactId><version>${a2a.version}</version></dependency>
+    <dependency><groupId>org.a2aproject.sdk</groupId><artifactId>a2a-java-sdk-transport-jsonrpc</artifactId><version>${a2a.version}</version></dependency>
+    <dependency><groupId>org.a2aproject.sdk</groupId><artifactId>a2a-java-sdk-client</artifactId><version>${a2a.version}</version></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>
+    <dependency><groupId>org.xerial</groupId><artifactId>sqlite-jdbc</artifactId></dependency>
+    <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j</artifactId><version>${langchain4j.version}</version></dependency>
+    <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-ollama</artifactId><version>${langchain4j.version}</version></dependency>
+    <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-anthropic</artifactId><version>${langchain4j.version}</version></dependency>
+    <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-open-ai</artifactId><version>${langchain4j.version}</version></dependency>
+    <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-google-ai-gemini</artifactId><version>${langchain4j.version}</version></dependency>
+    <dependency><groupId>io.modelcontextprotocol.sdk</groupId><artifactId>mcp-core</artifactId><version>${mcp.version}</version></dependency>
+    <dependency><groupId>io.modelcontextprotocol.sdk</groupId><artifactId>mcp-json-jackson2</artifactId><version>${mcp.version}</version></dependency>
+    <dependency><groupId>com.networknt</groupId><artifactId>json-schema-validator</artifactId><version>2.0.8</version></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <finalName>talk-live</finalName>
+    <plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins>
+  </build>
+</project>

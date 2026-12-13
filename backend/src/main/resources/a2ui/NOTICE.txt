@@ -1,0 +1,3 @@
+agent_to_renderer.json, renderer_to_agent.json and common_types.json are unmodified copies of the A2UI v1.0
+schemas shipped in @a2ui/web_core 0.16.1 (https://github.com/a2ui-project/a2ui, Apache License 2.0).
+catalog.json is our own component catalog.

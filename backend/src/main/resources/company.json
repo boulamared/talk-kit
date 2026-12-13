@@ -1,0 +1,84 @@
+{
+  "$comment": "Sample data for a company that does not exist. Replace it with your own: the agent shows these words and adds none. Figures are shown as numbers on cards: copy them exactly from the page they link to.",
+  "checked": "3 December 2026",
+  "event": {
+    "name": "DemoConf",
+    "date": "2026-12-12",
+    "city": "Casablanca"
+  },
+  "about": {
+    "africa": {
+      "title": "Acme in short",
+      "points": [
+        "A sample company used by this template",
+        "Based in Casablanca: 1 Sample Street",
+        "Helps teams build digital products"
+      ],
+      "url": "https://example.com/about"
+    },
+    "expertise": {
+      "title": "What Acme does",
+      "points": [
+        "Product discovery and design",
+        "Web and mobile development",
+        "Training and coaching"
+      ],
+      "url": "https://example.com/about"
+    },
+    "clients": {
+      "title": "Who Acme works with",
+      "points": [
+        "Clients include Sample Bank and Sample Airline (replace with your own)"
+      ],
+      "url": "https://example.com/about"
+    }
+  },
+  "talks": [
+    {
+      "title": "Talking to interfaces",
+      "speakers": [
+        "Your name"
+      ],
+      "date": "2026-12-12",
+      "time": null,
+      "room": null,
+      "id": "ai-at-the-service-of-ai"
+    }
+  ],
+  "careers": {
+    "url": "https://example.com/jobs",
+    "paths": {
+      "student": {
+        "label": "I’m a student",
+        "text": "The careers page has a path for students: internships and apprenticeships."
+      },
+      "junior": {
+        "label": "I’m starting out",
+        "text": "The careers page has a path for junior profiles."
+      },
+      "experienced": {
+        "label": "I’ve got experience",
+        "text": "The careers page has a path for experienced profiles."
+      }
+    }
+  },
+  "contact": {
+    "channels": [
+      {
+        "id": "jobs",
+        "label": "Careers page",
+        "url": "https://example.com/jobs"
+      },
+      {
+        "id": "business",
+        "label": "Acme",
+        "url": "https://example.com/about"
+      },
+      {
+        "id": "follow",
+        "label": "Acme news",
+        "url": "https://example.com/news"
+      }
+    ]
+  }
+}

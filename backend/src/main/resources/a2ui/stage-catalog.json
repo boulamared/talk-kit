@@ -1,0 +1,386 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://a2ui.org/specification/v1_0/catalog.json",
+ "catalogId": "urn:demo-conf:a2ui:catalog:stage:v1",
+ "protocolVersion": "1.0",
+ "title": "DemoConf Live, big screen",
+ "description": "The only components the big screen can draw. No buttons: the screen is not touched.",
+ "components": {
+  "Column": {
+   "type": "object",
+   "description": "Stacks children.",
+   "properties": {
+    "component": {
+     "const": "Column"
+    },
+    "children": {
+     "$ref": "common_types.json#/$defs/ChildList"
+    }
+   },
+   "required": [
+    "component",
+    "children"
+   ]
+  },
+  "Kicker": {
+   "type": "object",
+   "description": "A small label above a title.",
+   "properties": {
+    "component": {
+     "const": "Kicker"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "Heading": {
+   "type": "object",
+   "description": "A title.",
+   "properties": {
+    "component": {
+     "const": "Heading"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "Headline": {
+   "type": "object",
+   "description": "A large result headline.",
+   "properties": {
+    "component": {
+     "const": "Headline"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "Text": {
+   "type": "object",
+   "description": "A paragraph.",
+   "properties": {
+    "component": {
+     "const": "Text"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "Note": {
+   "type": "object",
+   "description": "Small print.",
+   "properties": {
+    "component": {
+     "const": "Note"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "Provocation": {
+   "type": "object",
+   "description": "A question for the room.",
+   "properties": {
+    "component": {
+     "const": "Provocation"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "ResultChart": {
+   "type": "object",
+   "description": "Results of one poll; figures are bound to the data model.",
+   "properties": {
+    "component": {
+     "const": "ResultChart"
+    },
+    "chart": {
+     "enum": [
+      "bars",
+      "donut",
+      "podium"
+     ]
+    },
+    "highlight": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "results": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    },
+    "total": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    }
+   },
+   "required": [
+    "component",
+    "chart",
+    "results",
+    "total"
+   ]
+  },
+  "Spotlight": {
+   "type": "object",
+   "description": "One option's share with a comment.",
+   "properties": {
+    "component": {
+     "const": "Spotlight"
+    },
+    "label": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "percent": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "label",
+    "percent",
+    "text"
+   ]
+  },
+  "Versus": {
+   "type": "object",
+   "description": "Two options face to face.",
+   "properties": {
+    "component": {
+     "const": "Versus"
+    },
+    "firstLabel": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "firstPercent": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    },
+    "secondLabel": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "secondPercent": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "firstLabel",
+    "firstPercent",
+    "secondLabel",
+    "secondPercent",
+    "text"
+   ]
+  },
+  "Quote": {
+   "type": "object",
+   "description": "A question from the room, as it was typed.",
+   "properties": {
+    "component": {
+     "const": "Quote"
+    },
+    "text": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    }
+   },
+   "required": [
+    "component",
+    "text"
+   ]
+  },
+  "Points": {
+   "type": "object",
+   "description": "Lines of approved talk content, filled in by the server.",
+   "properties": {
+    "component": {
+     "const": "Points"
+    },
+    "layout": {
+     "enum": [
+      "cards",
+      "steps",
+      "contrast"
+     ]
+    },
+    "points": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    }
+   },
+   "required": [
+    "component",
+    "layout",
+    "points"
+   ]
+  },
+  "RecapLine": {
+   "type": "object",
+   "description": "One vote in the recap.",
+   "properties": {
+    "component": {
+     "const": "RecapLine"
+    },
+    "kicker": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "leader": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "share": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "comment": {
+     "$ref": "common_types.json#/$defs/DynamicString"
+    },
+    "percent": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    }
+   },
+   "required": [
+    "component",
+    "kicker",
+    "leader",
+    "share"
+   ]
+  },
+  "RecapBoard": {
+   "type": "object",
+   "description": "Lays the recap out on the slide.",
+   "properties": {
+    "component": {
+     "const": "RecapBoard"
+    },
+    "children": {
+     "$ref": "common_types.json#/$defs/ChildList"
+    }
+   },
+   "required": [
+    "component",
+    "children"
+   ]
+  },
+  "TallyBoard": {
+   "type": "object",
+   "description": "Lays out the count of an open vote.",
+   "properties": {
+    "component": {
+     "const": "TallyBoard"
+    },
+    "children": {
+     "$ref": "common_types.json#/$defs/ChildList"
+    }
+   },
+   "required": [
+    "component",
+    "children"
+   ]
+  },
+  "LiveCount": {
+   "type": "object",
+   "description": "How many votes are in while voting is open.",
+   "properties": {
+    "component": {
+     "const": "LiveCount"
+    },
+    "total": {
+     "$ref": "common_types.json#/$defs/DynamicValue"
+    }
+   },
+   "required": [
+    "component",
+    "total"
+   ]
+  }
+ },
+ "$defs": {
+  "anyComponent": {
+   "oneOf": [
+    {
+     "$ref": "#/components/Column"
+    },
+    {
+     "$ref": "#/components/Kicker"
+    },
+    {
+     "$ref": "#/components/Heading"
+    },
+    {
+     "$ref": "#/components/Headline"
+    },
+    {
+     "$ref": "#/components/Text"
+    },
+    {
+     "$ref": "#/components/Note"
+    },
+    {
+     "$ref": "#/components/Provocation"
+    },
+    {
+     "$ref": "#/components/ResultChart"
+    },
+    {
+     "$ref": "#/components/Spotlight"
+    },
+    {
+     "$ref": "#/components/Versus"
+    },
+    {
+     "$ref": "#/components/Quote"
+    },
+    {
+     "$ref": "#/components/Points"
+    },
+    {
+     "$ref": "#/components/RecapLine"
+    },
+    {
+     "$ref": "#/components/RecapBoard"
+    },
+    {
+     "$ref": "#/components/TallyBoard"
+    },
+    {
+     "$ref": "#/components/LiveCount"
+    }
+   ]
+  },
+  "anyFunction": {
+   "not": {}
+  }
+ }
+}

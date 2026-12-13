@@ -1,0 +1,69 @@
+{
+ "$comment": "Sample programme. Replace it with your event. Times are local.",
+ "event": "DemoConf 2026",
+ "date": "2026-12-12",
+ "place": "Sample Campus, Main Hall",
+ "sessions": [
+  {
+   "id": "fashion",
+   "kind": "workshop",
+   "title": "Workshop: design with AI",
+   "start": "10:30",
+   "end": "12:10",
+   "room": "Room A",
+   "bookable": true,
+   "seats": 8
+  },
+  {
+   "id": "mindset",
+   "kind": "stand",
+   "title": "Talk: from steps to intent",
+   "start": "10:30",
+   "end": "11:30",
+   "room": "Acme stand",
+   "detail": "A sample session. Replace these words with your own.",
+   "bookable": true,
+   "seats": 50
+  },
+  {
+   "id": "cooking",
+   "kind": "workshop",
+   "title": "Workshop: ship in small steps",
+   "start": "11:30",
+   "end": "12:10",
+   "room": "Outdoor space",
+   "bookable": true,
+   "seats": 15
+  },
+  {
+   "id": "easy-talk",
+   "kind": "talk",
+   "title": "Talking to interfaces",
+   "start": "14:00",
+   "end": "14:40",
+   "room": "Main Hall",
+   "detail": "A sample session. Replace these words with your own."
+  },
+  {
+   "id": "agents-demo",
+   "kind": "stand",
+   "title": "Live demo: agents at work",
+   "start": "14:45",
+   "end": "16:00",
+   "room": "Acme stand",
+   "detail": "A sample session. Replace these words with your own.",
+   "bookable": true,
+   "seats": 50
+  },
+  {
+   "id": "quiz",
+   "kind": "stand",
+   "title": "AI quiz",
+   "start": "16:00",
+   "end": "16:30",
+   "room": "Acme stand",
+   "bookable": true,
+   "seats": 50
+  }
+ ]
+}

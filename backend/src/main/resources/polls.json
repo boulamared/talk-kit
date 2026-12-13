@@ -1,0 +1,117 @@
+[
+  {
+    "id": "e1",
+    "k": "Warm-up · A name",
+    "q": "Do you know who Douglas Engelbart is?",
+    "o": [
+      "Yes, I could tell his story",
+      "I have heard the name",
+      "No, never heard of him"
+    ],
+    "ins": [
+      "Some of you know the story already: good, you will see why it matters today.",
+      "The name rings a bell: the next slide is his story.",
+      "New to you: you are about to see one of the most famous demos ever given."
+    ]
+  },
+  {
+    "id": "v1",
+    "k": "Question 1 · Old screens",
+    "q": "Which of today’s screens do you open most at work?",
+    "o": [
+      "A search engine or forum",
+      "Dashboards and admin screens",
+      "Forms and spreadsheets",
+      "Chat and email"
+    ],
+    "ins": [
+      "Search first: the screen you open is still a page of results.",
+      "Dashboards first: someone built every view you need in advance.",
+      "Forms and spreadsheets first: you do the steps yourself.",
+      "Chat and email first: the screens that are already conversations."
+    ]
+  },
+  {
+    "id": "h2",
+    "k": "Question 1 · Getting things done",
+    "q": "To get something done, like paying a bill, what do you open first?",
+    "o": [
+      "A website",
+      "A mobile app",
+      "An AI assistant (ChatGPT, Gemini, Copilot…)",
+      "I call, or go in person"
+    ],
+    "ins": [
+      "The website wins: you find the right page, then do each step yourself.",
+      "The app wins: quicker than the web, but you still learn its screens.",
+      "The AI assistant wins: you say what you want, and it finds the way.",
+      "People win: a phone call was the first interface where you just say what you want."
+    ]
+  },
+  {
+    "id": "h3",
+    "k": "Question 2 · What is changing",
+    "q": "Compared to a year ago, how often do you ask an AI instead of an app?",
+    "o": [
+      "Much more often",
+      "A bit more often",
+      "About the same",
+      "I don't do that yet"
+    ],
+    "ins": [
+      "Much more often: for many of you, the AI is already the front door.",
+      "A bit more often: the habit is forming, one question at a time.",
+      "About the same: the apps still do the job, for now.",
+      "Not yet: the classic screens still win here, and they will not disappear."
+    ]
+  },
+  {
+    "id": "v2",
+    "k": "Question 3 · What AI gives you",
+    "q": "So far, what has AI actually produced for you?",
+    "o": [
+      "Answers and summaries: a smarter search",
+      "Drafts I rework: e-mails, documents, code",
+      "Prototypes I could not have built alone",
+      "Real work that ships, in production"
+    ],
+    "ins": [
+      "Answers first: AI as a smarter search, where most people start.",
+      "Drafts first: AI writes the first version, and you still own the last one.",
+      "Prototypes first: AI lets you build what you could only describe before.",
+      "Shipped work first: AI is already part of how your products are built, like this app."
+    ]
+  },
+  {
+    "id": "c1",
+    "k": "Question 4 · The Matrix",
+    "q": "Are we heading toward the world of The Matrix?",
+    "o": [
+      "Yes, we are already on the way",
+      "Maybe, within a generation",
+      "No, it stays science fiction"
+    ],
+    "ins": [
+      "Yes wins: this room already feels the interface fading. Keep asking who holds the controls.",
+      "Maybe wins: a room that sees the path and keeps its doubt. Doubt is a good control.",
+      "No wins: this room trusts that people stay in charge, for now."
+    ]
+  },
+  {
+    "id": "v4",
+    "k": "Extra · Your agile practice",
+    "q": "Which agile practice will AI change first?",
+    "o": [
+      "Refinement and user stories",
+      "Planning and estimation",
+      "Daily stand-ups and reporting",
+      "Retrospectives"
+    ],
+    "ins": [
+      "Refinement changes first: intent becomes the shared specification.",
+      "Planning and estimation change first: velocity means less when AI builds.",
+      "Stand-ups and reporting change first: status becomes automatic.",
+      "Retrospectives change first: AI can mine the trace of how the team worked."
+    ]
+  }
+]

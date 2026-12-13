@@ -1,0 +1,95 @@
+server:
+  port: ${PORT:8080}
+  address: ${BIND_ADDRESS:127.0.0.1}
+spring:
+  threads.virtual.enabled: true
+  servlet.multipart:
+    max-file-size: 5MB
+    max-request-size: 6MB
+  datasource:
+    url: jdbc:sqlite:${DB_PATH:aem.db}?busy_timeout=5000
+    hikari.maximum-pool-size: 1
+  sql.init.mode: always
+app:
+  # signs session cookies and pending-action ids; a random one is generated if empty
+  secret: ${APP_SECRET:}
+  # empty = speaker endpoints are disabled
+  speaker-key: ${SPEAKER_KEY:}
+  screens:
+    # AI-designed vote and result screens; standard screens are used when off or when the model fails
+    ai: ${AI_SCREENS:true}
+    timeout-seconds: 25
+    # the language the AI writes the shared screens in: the one the talk is given in
+    language: ${SCREEN_LANGUAGE:French}
+  # true = only people with the event code (it is in the QR code) get in, and only while the speaker has the doors open
+  event-lock: ${EVENT_LOCK:false}
+  secure-cookie: ${SECURE_COOKIE:false}
+  # only enable behind Cloudflare, with the origin unreachable by other routes
+  trust-cf-header: ${TRUST_CF_HEADER:false}
+  programme:
+    # places per workshop; one workshop can differ with APP_PROGRAMME_SEATS_FASHION=20 (the session id in capitals)
+    seats-default: ${PROGRAMME_SEATS:30}
+    # the event's Google Sheet: the URL of its Apps Script web app (aem-programme repo, apps-script/Code.gs) and its secret.
+    # Reservations, meeting requests and CVs all go there.
+    # Empty = reservations are kept here only, and the speaker view shows how many are waiting.
+    sheet-url: ${OPS_SHEET_URL:}
+    sheet-secret: ${OPS_SHEET_SECRET:}
+  # The queue reaches it through the app's own MCP server, Acme Workspace (/workspace-mcp, private).
+  # Optional: when all five are set, Google's own Workspace MCP servers (Sheets and Drive) are used instead, with an
+  # OAuth refresh token of the account that owns the Sheet: scripts/google-mcp-token.py makes it.
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    refresh-token: ${GOOGLE_REFRESH_TOKEN:}
+    sheet-id: ${GOOGLE_SHEET_ID:}
+    cv-folder-id: ${GOOGLE_CV_FOLDER_ID:}
+  rate:
+    per-session-per-minute: 60
+    # a whole conference room can share one Wi-Fi address
+    per-ip-per-minute: 3000
+    # a whole room can scan the QR code in the same minute from one Wi-Fi address
+    new-sessions-per-ip-per-minute: ${NEW_SESSIONS_PER_IP_PER_MINUTE:1000}
+    chat-per-session-per-minute: 8
+  guard:
+    # a decision model that screens each chat message before the agent: injection check, route and tools.
+    # Empty = off. Served by a LiteLLM gateway on its /v1/systemone route.
+    model: ${GUARD_MODEL:}
+    base-url: ${GUARD_BASE_URL:${LITELLM_BASE_URL:}}
+    api-key: ${GUARD_API_KEY:${LITELLM_API_KEY:}}
+    # a message is stopped when the model's probability of an injection reaches this
+    block-above: ${GUARD_BLOCK_ABOVE:0.8}
+    timeout-millis: ${GUARD_TIMEOUT_MILLIS:2000}
+  agent:
+    enabled: ${AGENT_ENABLED:true}
+    # ollama (local), litellm (your gateway), google (Gemini, direct), anthropic (direct, billed) or mock (free, for load tests: MOCK_LATENCY_MS)
+    provider: ${AGENT_PROVIDER:ollama}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      model: ${OLLAMA_MODEL:qwen2.5:32b}
+    litellm:
+      # OpenAI-compatible endpoint of the gateway, ending in /v1
+      base-url: ${LITELLM_BASE_URL:}
+      api-key: ${LITELLM_API_KEY:}
+      # a model name as the gateway lists it
+      model: ${LITELLM_MODEL:}
+    google:
+      # a Gemini API key from a Google project only you belong to
+      api-key: ${GOOGLE_API_KEY:}
+      # empty = Google's own address
+      base-url: ${GOOGLE_BASE_URL:}
+      model: ${GOOGLE_MODEL:}
+      # how hard Gemini thinks before answering: low, medium or high (empty = the model's default)
+      thinking: ${GOOGLE_THINKING:low}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:}
+      base-url: ${ANTHROPIC_API_URL:https://api.anthropic.com/v1/}
+      model: ${ANTHROPIC_MODEL:claude-opus-5-5}
+      effort: ${ANTHROPIC_EFFORT:low}
+      # lets the API retry on another Claude model if a safety classifier declines a request
+      fallbacks: ${ANTHROPIC_FALLBACKS:true}
+    # ceiling on chat turns for everyone together; protects the bill of a hosted model
+    max-turns-per-hour: ${AGENT_MAX_TURNS_PER_HOUR:1500}
+    # a load test with 40 phones chatting at once: 2 left them waiting about 20 s, 10 brought it to 3-6 s
+    max-concurrent: ${AGENT_MAX_CONCURRENT:10}
+    queue-wait-seconds: 20
+    timeout-seconds: 90

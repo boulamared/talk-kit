@@ -1,0 +1,60 @@
+{
+ "agenda": {
+  "title": "Today",
+  "points": [
+   "20 min: how interfaces change, shown with this talk",
+   "10 min: how this app is built",
+   "10 min: your questions"
+  ]
+ },
+ "architecture": {
+  "title": "What happens behind a message",
+  "points": [
+   "Headless services: votes, the talk, Acme, weather",
+   "One front agent calls them as tools",
+   "Rules in code, and a person confirms every change"
+  ]
+ },
+ "mcp": {
+  "title": "MCP: agent to tools",
+  "points": [
+   "A business capability becomes a narrow tool with a typed schema",
+   "Limits live in the service, not in the prompt",
+   "Risky tools need human approval"
+  ]
+ },
+ "a2a": {
+  "title": "A2A: agent to agent",
+  "points": [
+   "A remote agent publishes an Agent Card describing its skills",
+   "Our agent delegates a task and sees its states, not its internals",
+   "Useful for partners and other teams’ agents",
+   "Here: careers, events, a made-up billing partner, and the demo store’s Shop agent, which takes orders paid in demo credits and tracks them"
+  ]
+ },
+ "a2ui": {
+  "title": "A2UI: agent to screen",
+  "points": [
+   "The agent describes the screen as data: a flat list of components",
+   "The app renders it with a trusted catalog of its own components",
+   "No catalog entry, no pixel. This chat screen works exactly like that"
+  ]
+ },
+ "guardrails": {
+  "title": "The model proposes. Code decides.",
+  "points": [
+   "Narrow tools",
+   "Typed inputs",
+   "Rules in plain code",
+   "A human tap before anything is recorded"
+  ]
+ },
+ "story": {
+  "title": "How interfaces changed",
+  "points": [
+   "Punch cards, command line, windows and mouse, web and touch",
+   "At each step we translate less for the machine",
+   "The older ways stay"
+  ]
+ }
+}
