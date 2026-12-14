@@ -56,6 +56,12 @@
 /* in the chat: centred at the top, between the logo and the vote button, with a word when it reacts */
 .chatapp .apptitle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .cp-side{display:flex;justify-content:flex-end;min-width:0}
+/* there is no room for the vote button beside the companion: it takes its own line underneath, and the
+   companion keeps its normal size while that button is there, so it cannot cover it */
+.chatapp .cp-side{display:contents}
+.chatapp .cp-side .langpick{grid-column:3;grid-row:1;justify-self:end}
+.chatapp .cp-side .chip{grid-column:1/-1;grid-row:2;justify-self:center;margin-top:6px}
+.chatapp .apptitle:has(.cp-side .chip) .cp-top .companion{transform:none}
 /* the logo and its line stack on the left, so the middle stays free for the companion */
 .chatapp .apptitle .brandline{flex-direction:column;align-items:flex-start;gap:2px}
 .chatapp .apptitle .brandline .k{font-size:11px}.chatapp .apptitle .brandline .brandlogo{align-self:flex-start}
